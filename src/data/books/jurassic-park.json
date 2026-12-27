@@ -1,0 +1,23 @@
+{
+  "title": "Jurassic Park",
+  "subtitle": null,
+  "author": [
+    "Michael Crichton"
+  ],
+  "authorCountry": "US",
+  "authorGender": "m",
+  "category": [
+    "science fiction",
+    "thriller",
+    "horror"
+  ],
+  "publisher": null,
+  "pubYear": 1990,
+  "pages": 466,
+  "isbn": null,
+  "rating": 4,
+  "datesRead": [
+    "2026-12-26"
+  ],
+  "cover": "jurassic-park.jpg"
+}

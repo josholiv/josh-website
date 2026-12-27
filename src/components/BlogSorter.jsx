@@ -224,7 +224,7 @@ const BlogSorter = ({ posts, showSort = true, showSearch = true }) => {
                           ? <>{formatDate(post.data.dateModified)}</>
                           : formatDate(post.data.pubDate)
                         }
-                        <span style={{color: 'var(--bg-border)'}}>{' | '}</span><span className="post-read-time">{post.data.readTime} minutes</span>
+                        <span style={{color: 'var(--bg-border)'}}>{' | '}</span><span className="post-read-time">{post.data.readTime} {Number(post.data.readTime) === 1 ? 'minute' : 'minutes'}</span>
 
                       </div>
 

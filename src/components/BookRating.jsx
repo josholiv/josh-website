@@ -31,7 +31,7 @@ const BookRating = ({ bookTitle, rating = null, coverUrl = null, coverSrcSet }) 
   if (rating === null && !coverUrl) return null;
 
   return (
-    <div class="book-rating-section" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', alignSelf: 'flex-start' }}>
+    <div class="book-rating-section" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', alignSelf: 'flex-start', marginBottom: '1rem' }}>
       {coverUrl && (
         <div class="img-glow-wrap book-cover-wrap" style={{ marginBottom: '0.75rem' }}>
           <img
