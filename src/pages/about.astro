@@ -5,6 +5,7 @@ import ReadingGoal from '../components/ReadingGoal.astro';
 import Panels from '../components/Panels.astro';
 import { Image } from 'astro:assets';
 import aboutPic from '../assets/josh-headshot-cropped.jpg';
+import { PAGE_META } from '../data/page-meta';
 
 const pageTitle = "Josh Olivier - About";
 const headings = [
@@ -13,7 +14,7 @@ const headings = [
 ];
 ---
 
-<BaseLayout pageTitle={pageTitle} titleHtml="About me" shouldCenterTitle={false} titlePrefix={true} ogImage="/social-cards/about.png">
+<BaseLayout pageTitle={pageTitle} titleHtml="About me" shouldCenterTitle={false} titlePrefix={true} metaDescription={PAGE_META.about.description} ogImage="/social-cards/about.png">
 
 <Panels headings={headings} />
 

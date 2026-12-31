@@ -4,22 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Info, GraduationCap, Rss, Contact, Box as BoxIcon, Brain, Code as CodeIcon, Map as MapIcon, SportShoe, Book } from "lucide-preact";
 import Panels from '../components/Panels.astro';
 import ImageLightbox from '../components/ImageLightbox.jsx';
+import { getTopTags } from '../data/top-tags';
+import { PAGE_META } from '../data/page-meta';
 
 const pageTitle = "Josh Olivier - Home";
 
 // Get top 3 blog tags by frequency
 const allPosts = await getCollection("blog");
-const tagCounts: Record<string, number> = {};
-allPosts.forEach(post => {
-  post.data.tags?.forEach(tag => {
-    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-  });
-});
-
-const topTags = Object.entries(tagCounts)
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 3)
-  .map(([tag]) => tag);
+const topTags = getTopTags(allPosts.map((post) => post.data.tags));
 
 const getTagThemeClass = (tag: string) => `tag-theme-${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
@@ -35,7 +27,7 @@ const tagIcons: Record<string, any> = {
 
 const getTagIcon = (tag: string) => tagIcons[tag.toLowerCase()] ?? null;
 ---
-<BaseLayout pageTitle={pageTitle} titleHtml="Josh Olivier" shouldCenterTitle={false} titlePrefix={false} ogImage="/social-cards/home.png">
+<BaseLayout pageTitle={pageTitle} titleHtml="Josh Olivier" shouldCenterTitle={false} titlePrefix={false} metaDescription={PAGE_META.home.description} ogImage="/social-cards/home.png">
 
 <hr class="rainbow-hr">
 
@@ -61,12 +53,12 @@ Check out any of the links below to learn more about me and my work.
   <a href="/about" class="explore-card">
     <span class="explore-card-icon"><Info size="1.5rem" /></span>
     <span class="explore-card-title">About</span>
-    <span class="explore-card-desc">My background, research interests, and what I'm up to.</span>
+    <span class="explore-card-desc">{PAGE_META.about.description}</span>
   </a>
   <a href="/cv" class="explore-card">
     <span class="explore-card-icon"><GraduationCap size="1.5rem" /></span>
     <span class="explore-card-title">CV</span>
-    <span class="explore-card-desc">My academic and professional history.</span>
+    <span class="explore-card-desc">{PAGE_META.cv.description}</span>
   </a>
   <a href="/blog" class="explore-card">
     <span class="explore-card-icon"><Rss size="1.5rem" /></span>
@@ -91,7 +83,7 @@ Check out any of the links below to learn more about me and my work.
   <a href="/contact" class="explore-card">
     <span class="explore-card-icon"><Contact size="1.5rem" /></span>
     <span class="explore-card-title">Contact</span>
-    <span class="explore-card-desc">Get in touch or connect with me on social media.</span>
+    <span class="explore-card-desc">{PAGE_META.contact.description}</span>
   </a>
 </div>
 </BaseLayout>

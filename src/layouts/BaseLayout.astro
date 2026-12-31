@@ -12,7 +12,7 @@ import '../styles/font-display-override.css';
 import atkinsonNextFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import atkinsonMonoFont from '@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url';
 
-const { pageTitle, titleHtml, shouldCenterTitle, pageTitleClass, shouldShowTitle = true, breadcrumbs: customBreadcrumbs = undefined, footerImageLoading = 'lazy', description, descriptionHtml, ogImage, ogType = 'website' } = Astro.props;
+const { pageTitle, titleHtml, shouldCenterTitle, pageTitleClass, shouldShowTitle = true, breadcrumbs: customBreadcrumbs = undefined, footerImageLoading = 'lazy', description, descriptionHtml, metaDescription = description, ogImage, ogType = 'website' } = Astro.props;
 
 interface Breadcrumb {
   text: string;
@@ -94,13 +94,13 @@ const breadcrumbs = customBreadcrumbs || generateBreadcrumbs(Astro.url.pathname)
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
 
-    {description && <meta name="description" content={description} />}
+    {metaDescription && <meta name="description" content={metaDescription} />}
 
     <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    {description && <meta property="og:description" content={description} />}
+    {metaDescription && <meta property="og:description" content={metaDescription} />}
     {ogImageAbsolute && <meta property="og:image" content={ogImageAbsolute} />}
     {ogImageAbsolute && <meta property="og:image:width" content="1200" />}
     {ogImageAbsolute && <meta property="og:image:height" content="630" />}
@@ -108,7 +108,7 @@ const breadcrumbs = customBreadcrumbs || generateBreadcrumbs(Astro.url.pathname)
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content={ogImageAbsolute ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
-    {description && <meta name="twitter:description" content={description} />}
+    {metaDescription && <meta name="twitter:description" content={metaDescription} />}
     {ogImageAbsolute && <meta name="twitter:image" content={ogImageAbsolute} />}
   </head>
 

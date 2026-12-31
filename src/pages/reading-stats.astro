@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Callout from '../components/Callout.astro';
 import App from '../components/reading-stats/App';
+import { PAGE_META } from '../data/page-meta';
 
 export const prerender = true;
 ---
@@ -12,6 +13,7 @@ export const prerender = true;
   shouldCenterTitle={false}
   description="Visualize your own reading stats like the stats I display on my bookshelf."
   descriptionHtml='Visualize your own reading stats like the stats I display on my <a href="/bookshelf">bookshelf</a>.'
+  metaDescription={PAGE_META["reading-stats"].description}
   ogImage="/social-cards/reading-stats.png"
 >
   <App client:only="preact">

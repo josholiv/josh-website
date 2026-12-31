@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SocialLink from '../components/SocialLink.astro';
+import { PAGE_META } from '../data/page-meta';
 
 const pageTitle = "Josh Olivier - Contact";
 ---
 
 
-<BaseLayout pageTitle={pageTitle} titleHtml="Contact me" shouldCenterTitle={false} footerImageLoading="eager" ogImage="/social-cards/contact.png">
+<BaseLayout pageTitle={pageTitle} titleHtml="Contact me" shouldCenterTitle={false} footerImageLoading="eager" metaDescription={PAGE_META.contact.description} ogImage="/social-cards/contact.png">
 
 Feel free to reach out to me directly at 
 <a href="&#109;ailt&#111;&#58;&#106;osh%75%61m&#37;&#54;&#70;li%&#55;6%6&#57;&#101;r%4&#48;g%6&#68;&#37;6&#49;il&#46;c&#111;%6D">j&#111;shuamolivier&#64;gmail&#46;com</a> 

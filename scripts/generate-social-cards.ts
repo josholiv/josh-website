@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { PAGE_META } from "../src/data/page-meta.js";
+import { getBlogDescription } from "../src/data/top-tags.js";
 
 // Load .env file manually so credentials never need to be typed in the terminal
 const envPath = join(process.cwd(), ".env");  
@@ -135,7 +136,10 @@ async function main() {
   // Build unified list: static pages first, then blog posts
   const posts = readPosts();
   const items: Array<{ slug: string; title: string; description: string; bookTitle?: string }> = [
-    ...STATIC_PAGES,
+    ...STATIC_PAGES.map((page) =>
+      // The blog card lists the current top tags instead of a fixed description
+      page.slug === "blog" ? { ...page, description: getBlogDescription(posts.map((p) => p.tags)) } : page
+    ),
     ...posts.map((p) => ({ slug: p.slug, title: p.title, description: p.description ?? "", bookTitle: p.bookTitle })),
   ];
 
