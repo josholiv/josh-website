@@ -1,0 +1,27 @@
+---
+/**
+ * Dev-only summary of the books read in 2026, handy for screenshots.
+ * Returns a 404 in production builds.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCovers from '../components/BookCovers.astro';
+import ReadingStats from '../components/ReadingStats.astro';
+
+export const prerender = false;
+
+if (!import.meta.env.DEV) {
+  return new Response('Not found', { status: 404 });
+}
+
+const YEAR = 2026;
+---
+
+<BaseLayout pageTitle={`Books read in ${YEAR}`} shouldCenterTitle={false}>
+  <div id="year-covers">
+    <BookCovers year={YEAR} />
+  </div>
+
+  <div id="year-stats">
+    <ReadingStats year={YEAR} />
+  </div>
+</BaseLayout>

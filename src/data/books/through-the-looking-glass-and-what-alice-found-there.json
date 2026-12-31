@@ -2,16 +2,17 @@
   "title": "Through the Looking-Glass, and What Alice Found There",
   "subtitle": null,
   "author": [
-    "Lewis Caroll"
+    "Lewis Carroll"
   ],
   "authorCountry": "GB",
   "authorGender": "m",
   "category": [],
   "publisher": null,
-  "pubYear": null,
+  "pubYear": 1871,
   "pages": 228,
   "isbn": "688120490",
   "rating": 5,
+  "format": "audiobook",
   "datesRead": [
     "2026-05-12"
   ],

@@ -14,7 +14,9 @@ import responsiveImagesScript from '../scripts/responsive-images.js?raw';
 const { headings = [], slug } = Astro.props;
 const { frontmatter } = Astro.props;
 
-const tocHeadings = frontmatter.tags?.includes("books")
+// Posts tagged "books" without a bookTitle (e.g. year summaries) aren't reviews.
+const isBookReview = frontmatter.tags?.includes("books") && frontmatter.bookTitle;
+const tocHeadings = isBookReview
   ? [{ depth: 2, slug: "review", text: "Review" }, ...headings]
   : headings;
 
@@ -159,11 +161,11 @@ const getTagIcon = (tag: string) => tagIcons[tag.toLowerCase() as keyof typeof t
 
 
 
-  {frontmatter.tags?.includes("books") && (
+  {isBookReview && (
     <h2 id="review">Review</h2>
   )}
 
-  {frontmatter.tags?.includes("books") && (
+  {isBookReview && (
     <Callout type="warning" title="Warning: contains spoilers!" />
   )}
 
@@ -172,7 +174,7 @@ const getTagIcon = (tag: string) => tagIcons[tag.toLowerCase() as keyof typeof t
   {frontmatter.tags?.includes("books") && (
     <hr>
     <div>
-      Check out my <a href="/bookshelf">bookshelf</a> for more books I've read recently!
+      Check out my <a href="/bookshelf">bookshelf</a> to see what other books I've read recently and my reading stats. Or, see your own stats with my <a href="/reading-stats">reading stats tool</a>!
     </div>
   )}
 

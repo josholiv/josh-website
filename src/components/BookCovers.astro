@@ -1,0 +1,121 @@
+---
+/**
+ * Grid of covers for every book read in `year`, in the order read.
+ * Pass `rating` (1-5) to show only books with that star rating.
+ * Pass `columns` to change how many covers fit in a row; more means smaller covers.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  year: number;
+  rating?: number;
+  columns?: number;
+}
+
+const { year, rating, columns = 5 } = Astro.props;
+const COVER_CSS_WIDTH = 120;
+
+const coverModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/book-covers/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true }
+);
+const coverMap = new Map<string, ImageMetadata>(
+  Object.entries(coverModules).map(([p, m]) => [p.split('/').pop()!, m.default])
+);
+
+const reviewMap = new Map<string, string>();
+for (const post of await getCollection('blog')) {
+  if (post.data.tags.includes('books') && post.data.bookTitle) {
+    reviewMap.set(post.data.bookTitle.toLowerCase(), `/posts/${post.id}/`);
+  }
+}
+
+// One cover per read.
+const books = (await getCollection('books'))
+  // Half stars round up, matching the rating distribution chart.
+  .filter(({ data }) => rating === undefined || (data.rating !== null && Math.round(data.rating) === rating))
+  .flatMap(({ data }) =>
+    data.datesRead
+      .filter(date => date.startsWith(`${year}-`))
+      .map(date => ({
+        date,
+        title: data.title,
+        authors: data.author.join(', '),
+        pubYear: data.pubYear,
+        rating: data.rating,
+        reviewUrl: reviewMap.get(data.title.toLowerCase()),
+        cover: data.cover ? coverMap.get(data.cover) ?? null : null,
+      }))
+  )
+  .sort((a, b) => a.date.localeCompare(b.date));
+---
+
+<div class:list={['cover-grid', { compact: columns > 5 }]} style={`--columns: ${columns}`}>
+  {books.map(book => (
+    <div class="cover">
+      {book.cover
+        ? <Image
+            src={book.cover}
+            alt={book.title}
+            width={COVER_CSS_WIDTH}
+            densities={[1, 2, 3]}
+            data-book-title={book.title}
+            data-book-authors={book.authors || undefined}
+            data-book-pub-year={book.pubYear !== null ? String(book.pubYear) : undefined}
+            data-book-rating={book.rating !== null ? String(book.rating) : undefined}
+            data-book-review-url={book.reviewUrl}
+          />
+        : (
+          <div class="cover-placeholder">
+            <span>{book.title}</span>
+            <i>{book.authors}</i>
+          </div>
+        )
+      }
+    </div>
+  ))}
+</div>
+
+<style>
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: 0.75rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .cover {
+    aspect-ratio: 2 / 3;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+
+  .compact {
+    gap: 0.4rem;
+  }
+
+  .compact .cover {
+    border-radius: 4px;
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0.5rem;
+    background-color: var(--code-bg);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+</style>

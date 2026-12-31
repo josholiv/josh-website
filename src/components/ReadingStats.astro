@@ -1,0 +1,67 @@
+---
+/**
+ * Stat cards and charts for the books collection.
+ * Pass `year` to limit everything to books read in that year; omit it for all time.
+ * Pass `section` to render a single row, so a post can put text between rows;
+ * omit it to render every row.
+ *
+ * This only prepares the data. The charts are the ones the /reading-stats tool uses,
+ * so a change in ./reading-stats shows up everywhere.
+ */
+import { getCollection } from 'astro:content';
+import { StatCards, type Section } from './reading-stats/StatCards';
+import { addAuthorInfo, cleanGenres } from './reading-stats/lib/normalize';
+import { computeStats } from './reading-stats/lib/stats';
+import type { Authors, Book } from './reading-stats/lib/types';
+import './reading-stats/styles.css';
+
+interface Props {
+  year?: number;
+  section?: Section;
+}
+
+const { year = null, section } = Astro.props;
+
+// Names come straight from the notes and occasionally carry a stray double space.
+const tidy = (name: string) => name.replace(/\s+/g, ' ').trim();
+
+const books: Book[] = [];
+const authors: Authors = {};
+for (const { data } of await getCollection('books')) {
+  const credited = data.author.map(tidy).filter(Boolean);
+  if (data.datesRead.length === 0 || credited.length === 0) continue;
+  books.push({
+    title: data.title,
+    author: credited[0],
+    credited,
+    rating: data.rating ?? null,
+    pages: data.pages || null,
+    pubYear: data.pubYear || null,
+    genres: cleanGenres(data.category),
+    reads: [...data.datesRead].sort(),
+    undated: 0,
+  });
+  // Gender and country describe the first author.
+  addAuthorInfo(authors, credited[0], data.authorGender ?? '', data.authorCountry ?? '');
+}
+
+const stats = computeStats({ books, authors }, year);
+---
+
+<div class="reading-stats">
+  <StatCards
+    client:visible
+    stats={stats}
+    year={year}
+    sections={section && [section]}
+    datesTitle="Publication / Composition Date Distribution"
+    datesLabel="original publication or composition date"
+    genderNote="Based on how authors publicly describe themselves, where known."
+  />
+</div>
+
+<style>
+  .reading-stats {
+    margin-block: 1rem;
+  }
+</style>

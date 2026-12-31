@@ -1,5 +1,5 @@
 ---
-import { ChevronRight, Code, Brain, X, Box, Rss, Map, SportShoe, Book } from 'lucide-preact';
+import { ChevronRight, TableOfContents, Tags, Code, Brain, X, Box, Rss, Map, SportShoe, Book } from 'lucide-preact';
 
 interface Heading {
   depth: number;
@@ -54,6 +54,7 @@ if (posts) {
   {grouped.length > 0 && (
   <nav class="toc" id="toc" data-open="false">
     <button class="toc-title" id="toc-toggle">
+      <TableOfContents size="0.9rem" aria-hidden="true" />
       On this page
       <span class="toc-chevron">
         <ChevronRight size="0.9rem" />
@@ -87,6 +88,7 @@ if (posts) {
   {sortedTags.length > 0 && (
     <nav class="toc tag-filter-panel" id="tag-panel" data-open="false">
       <button class="toc-title" id="tag-toggle">
+        <Tags size="0.9rem" aria-hidden="true" />
         Tags
         <span class="toc-chevron">
           <ChevronRight size="0.9rem" />

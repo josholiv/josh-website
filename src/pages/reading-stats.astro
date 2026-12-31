@@ -1,0 +1,25 @@
+---
+/**
+ * Reading stats from a visitor's own book data. Unlisted: linked from the
+ * bookshelf page only, and hidden from search engines.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Callout from '../components/Callout.astro';
+import App from '../components/reading-stats/App';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  pageTitle="Reading Stats"
+  shouldCenterTitle={false}
+  description="Visualize your own reading stats like the stats I display on my bookshelf."
+  descriptionHtml='Visualize your own reading stats like the stats I display on my <a href="/bookshelf">bookshelf</a>.'
+  noindex
+>
+  <App client:only="preact">
+    <Callout type="tip">
+      See a preview <button type="button" class="link try-sample">with sample data</button>.
+    </Callout>
+  </App>
+</BaseLayout>

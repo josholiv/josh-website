@@ -66,10 +66,10 @@ function getFrontmatterArray(content: string, field: string): string[] {
  */
 function readPosts(): Post[] {
   if (!existsSync(POSTS_DIR)) return [];
-  const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"));
+  const files = readdirSync(POSTS_DIR).filter((f) => /\.mdx?$/.test(f));
   return files.map((file) => {
     const raw = readFileSync(join(POSTS_DIR, file), "utf-8");
-    const slug = file.replace(/\.md$/, "");
+    const slug = file.replace(/\.mdx?$/, "");
     const title = getFrontmatterField(raw, "title") ?? slug;
     const author = getFrontmatterField(raw, "author") ?? undefined;
     const description = getFrontmatterField(raw, "description") ?? undefined;

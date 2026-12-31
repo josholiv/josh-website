@@ -4,7 +4,7 @@
   "author": [
     "Aldous Huxley"
   ],
-  "authorCountry": "UK",
+  "authorCountry": "GB",
   "authorGender": "m",
   "category": [
     "classics",
@@ -17,6 +17,7 @@
   "pages": 288,
   "isbn": null,
   "rating": 2,
+  "format": "audiobook",
   "datesRead": [
     "2026-10-07"
   ],

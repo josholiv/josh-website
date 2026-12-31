@@ -115,7 +115,7 @@
   --purple-900: #1a1826;
   --purple-950: #100f17;
 
-  /* Pink (Flexoki's magenta ramp) */
+  /* Pink */
   --pink-050: #fbf1f6;
   --pink-100: #f6e2ec;
   --pink-200: #f1d1e2;
@@ -142,7 +142,7 @@
 --icon-accent:       var(--cyan-400);      /* #49afa6 */
 --accent:            var(--cyan-400);      /* #49afa6 */
 --accent-hover:      var(--cyan-600);      /* #256c65 */
---accent-secondary:  var(--red-400);      /* #f56565 */
+--accent-secondary:  var(--red-400);      /* #f56565 */ 
 --accent-secondary-hover: var(--red-600); /* #e53e3e */
 --link-color:        var(--text-normal);
 --link-color-hover:  var(--cyan-400);      /* #49afa6 */
@@ -203,7 +203,7 @@ html:not(.dark) {
   --accent:             var(--cyan-600);       
   --accent-hover:       var(--cyan-700);
   --accent-secondary:   var(--red-600);
-  --accent-secondary-hover: var(--red-400);
+  --accent-secondary-hover: var(--red-700);
   --link-color:         var(--text-normal);
   --link-color-hover:   var(--cyan-600);       /* cyan-400 is only 2.6:1 on white */
   --code-bg:            var(--neutral-050);     

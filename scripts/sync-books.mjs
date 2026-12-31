@@ -101,6 +101,7 @@ const FIELDS = fm => ({
   pages: asNumber(fm.pages),
   isbn: asString(fm.isbn),
   rating: asNumber(fm.rating),
+  format: asString(fm.format)?.toLowerCase() ?? null,
   datesRead: Object.keys(fm)
     .filter(k => /^dateRead\d*$/.test(k))
     .sort((a, b) => (Number(a.slice(8)) || 1) - (Number(b.slice(8)) || 1))
