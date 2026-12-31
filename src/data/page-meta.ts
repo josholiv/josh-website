@@ -1,7 +1,7 @@
 /** Single source of truth for static page metadata used in social cards. */
 
 /** Short tagline shown in the footer. */
-export const TAGLINE = "Incoming PhD student interested in memory, aging, and cognitive neuroscience";
+export const TAGLINE = "PhD student researcher studying the cognitive neuroscience of memory and aging";
 
 export const PAGE_META: Record<string, { title: string; description: string }> = {
   home:      { title: "Josh Olivier",              description: TAGLINE },
