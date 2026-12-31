@@ -1,8 +1,5 @@
 ---
-/**
- * Reading stats from a visitor's own book data. Unlisted: linked from the
- * bookshelf page only, and hidden from search engines.
- */
+/** Reading stats from a visitor's own book data. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Callout from '../components/Callout.astro';
 import App from '../components/reading-stats/App';
@@ -15,7 +12,7 @@ export const prerender = true;
   shouldCenterTitle={false}
   description="Visualize your own reading stats like the stats I display on my bookshelf."
   descriptionHtml='Visualize your own reading stats like the stats I display on my <a href="/bookshelf">bookshelf</a>.'
-  noindex
+  ogImage="/social-cards/reading-stats.png"
 >
   <App client:only="preact">
     <Callout type="tip">
